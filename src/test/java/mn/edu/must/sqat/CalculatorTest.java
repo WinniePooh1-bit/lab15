@@ -1,6 +1,7 @@
 package mn.edu.must.sqat;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 
@@ -26,5 +27,35 @@ class CalculatorTest {
     @Test
     void subtractNegativeNumbers() {
         assertEquals(-3, calculator.subtract(-8, -5));
+    }
+
+    @Test
+    void multiplyPositiveNumbers() {
+        assertEquals(20, calculator.multiply(4, 5));
+    }
+
+    @Test
+    void multiplyByZero() {
+        assertEquals(0, calculator.multiply(-8, 0));
+    }
+
+    @Test
+    void multiplyNegativeNumbers() {
+        assertEquals(-20, calculator.multiply(-4, 5));
+    }
+
+    @Test
+    void divideEvenly() {
+        assertEquals(4.0, calculator.divide(8, 2));
+    }
+
+    @Test
+    void divideNegativeByPositive() {
+        assertEquals(-3.5, calculator.divide(-7, 2));
+    }
+
+    @Test
+    void divideByZeroThrows() {
+        assertThrows(IllegalArgumentException.class, () -> calculator.divide(5, 0));
     }
 }
