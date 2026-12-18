@@ -1,0 +1,50 @@
+name: Lab 15 Maven CI
+
+on:
+  push:
+    branches:
+      - main
+      - "feature/**"
+      - "docs/**"
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+
+      - name: Record tool versions
+        run: |
+          mkdir -p results
+          {
+            java -version 2>&1
+            mvn -version 2>&1
+          } | tee results/versions.txt
+
+      - name: Run Maven verification gates
+        run: |
+          set -o pipefail
+          mvn -B verify 2>&1 | tee results/mvn-verify-ci.txt
+
+      - name: Upload CI evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab15-ci-${{ github.run_number }}
+          path: results/*.txt
+          if-no-files-found: warn
