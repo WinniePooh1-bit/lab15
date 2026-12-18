@@ -45,6 +45,11 @@ class CalculatorTest {
     }
 
     @Test
+    void multiplyTwoNegativeNumbers() {
+        assertEquals(20, calculator.multiply(-4, -5));
+    }
+
+    @Test
     void divideEvenly() {
         assertEquals(4.0, calculator.divide(8, 2));
     }
@@ -52,6 +57,11 @@ class CalculatorTest {
     @Test
     void divideNegativeByPositive() {
         assertEquals(-3.5, calculator.divide(-7, 2));
+    }
+
+    @Test
+    void divideRepeatingDecimal() {
+        assertEquals(1.0 / 3.0, calculator.divide(1, 3), 0.000001);
     }
 
     @Test
