@@ -1,17 +1,17 @@
 # PR #1 — AI-assisted solo review record
 
-**Review type:** Ганцаарчилсан хувилбарын хүрээнд AI-assisted review  
+**Review type:** Ганцаарчилсан хувилбарын хүрээнд AI-assisted self-review  
 **PR:** https://github.com/WinniePooh1-bit/lab15/pull/1  
-**Reviewed commit:** `beada032465c98af7e60ef51eb1d59bfcf0dd398`  
-**Date:** 2026-12-18
+**Reviewed commit:** `e89b00630874bb50a63e2ec6fe60102f41a27f0c`  
+**Date:** 2026-12-20
 
-Diff-ийг review-checklist-ийн correctness, API, test quality, error handling, style, coverage чиглэлээр шалгав. Дараах хоёр inline finding-ийг PR #1-ийн мөрөн дээр үлдээсэн.
+PR-ийн diff-ийг review-checklist-ийн зургаан чиглэлээр шалгав. Эхний шалгалтаар дараах хоёр сайжруулалтыг тэмдэглэж, PR-ийн inline thread дээр авторын хариуг үлдээсэн.
 
-| Олдвор | Checklist-ийн чиглэл | Шийдвэр ба авторын хариу |
+| Олдвор | Checklist-ийн чиглэл | Шийдвэр |
 |---|---|---|
-| Давтагдах бутархай `1/3` дээр double division-ийг delta-тай шалгах тест дутуу байв. | Тестийн чанар / edge case | **Хүлээн зөвшөөрсөн.** `divideRepeatingDecimal()` тест нэмж, `assertEquals(expected, actual, 0.000001)` ашиглав. |
-| Multiply-ийн гурван анхны тестэд хоёр сөрөг утгын хослол байгаагүй. | Тестийн чанар / boundary | **Хүлээн зөвшөөрсөн.** `multiplyTwoNegativeNumbers()` тест нэмж, `(-4) * (-5) = 20` гэдгийг шалгав. |
+| Давтагдах бутархай `1/3`-ийг floating-point delta-тай шалгах тест дутуу байсан. | Тестийн чанар / edge case | **Хүлээн зөвшөөрсөн.** `divideRepeatingDecimal()` тестийг `0.000001` delta-тай нэмсэн. |
+| Хоёр сөрөг утгыг үржүүлэх хослол тестгүй байсан. | Тестийн чанар / boundary | **Хүлээн зөвшөөрсөн.** `multiplyTwoNegativeNumbers()` тестээр `(-4) * (-5) = 20`-ийг шалгасан. |
 
-Хоёр finding-д PR-ийн inline thread дээр авторын хариу бичсэн. Эхний CI run-д 10 тест амжилттай ажилласан; review-ийн дараа нэмсэн хоёр тестийг дараагийн CI run-аар дахин баталгаажуулна.
+Хоёр олдворын inline thread-д хариу бичсэн. Эцсийн PR CI run #8 дээр 12 тест алдаагүй ажиллаж, Checkstyle болон JaCoCo-ийн шалгалтууд амжилттай дууссан.
 
-**Тайлбар:** Энэ нь багшийн ганцаарчилсан хувилбарын AI-assisted review баримт юм. Нэг цагийн завсарлага хүлээсэн гэж мэдэгдээгүй бөгөөд хосын хамтрагчийн review/approve-ыг зохиомлоор тэмдэглээгүй.
+**Хязгаарлалт:** Эхний inline review 2026-12-18-нд PR нээгдсэнтэй бараг зэрэгцэн хийгдсэн. Тиймээс тухайн үеийн review нь зааврын “дор хаяж нэг цагийн дараа” гэсэн завсарлагыг нотлохгүй. Хосын хамтрагчийн review эсвэл approve хийгдсэн гэж тэмдэглээгүй.
