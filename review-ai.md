@@ -1,17 +1,25 @@
-# PR #1 — AI-assisted solo review record
+# AI-assisted review record — Lab 15
 
-**Review type:** Ганцаарчилсан хувилбарын хүрээнд AI-assisted self-review  
-**PR:** https://github.com/WinniePooh1-bit/lab15/pull/1  
-**Reviewed commit:** `46f97ac83bf94c1314ad1f187fc97b0572c357d4`  
-**Date:** 2026-12-20
+**AI assistant:** ChatGPT (GPT-6)  
+**Date:** 2026-12-20  
+**Review mode:** Ганцаарчилсан хувилбарын хүрээнд AI-assisted self-review  
+**Checklist:** `review-checklist.md`-ийн зургаан чиглэл
 
-PR-ийн diff-ийг review-checklist-ийн зургаан чиглэлээр дахин шалгаж, хоёр бодит асуултыг inline review хэлбэрээр үлдээв.
+## PR #1
 
-| Олдвор | Checklist-ийн чиглэл | Шийдвэр |
-|---|---|---|
-| `int` үржвэр хязгаараас давахад Java overflow гарна. Үүний API дахь хүлээгдэж буй төлөв тодорхой байх шаардлагатай. | Зөв ажиллагаа / API | **Няцаасан.** Starter-ийн `add`, `subtract` методууд мөн `int` буцааж Java-ийн үндсэн арифметик semantics ашигладаг. Зааварт overflow exception шаардаагүй тул ижил behavior-ийг хадгалсан. |
-| `divide(0, 5)` буюу тэг хуваагдагчийн тохиолдлын тест дутуу байсан. | Тестийн чанар / BVA | **Хүлээн зөвшөөрсөн.** `divideZeroDividend()` тест нэмж 0.0 үр дүнг шалгасан. |
+[PR #1](https://github.com/WinniePooh1-bit/lab15/pull/1)-ийн diff-ийг correctness, API, test quality, error handling, style, coverage чиглэлээр шалгав.
 
-Өмнөх review-ээр давтагдах бутархайн delta болон хоёр сөрөг үржигдэхүүний тохиолдлыг мөн олж, хоёр тестээр зассан. Бүх inline thread-д авторын хариу бичсэн. Эцсийн CI run #10 дээр 12 тест амжилттай ажиллаж, Checkstyle болон JaCoCo-ийн шалгалтууд ногоон болсон; тэг хуваагдагчийн нэмэлт тест дараагийн run-аар шалгагдана.
+| Олдвор | Шийдвэр |
+|---|---|
+| `1/3` зэрэг давтагдах бутархайн үр дүнг floating-point delta-тай шалгах тест дутуу. | Хүлээн зөвшөөрсөн. `divideRepeatingDecimal()` нэмсэн. |
+| Хоёр сөрөг утгыг үржүүлэх тест дутуу. | Хүлээн зөвшөөрсөн. `multiplyTwoNegativeNumbers()` нэмсэн. |
+| `int` үржвэрийн overflow behavior тодорхойлох шаардлагатай. | Няцаасан. Starter-ийн бусад arithmetic method ижил `int` semantics ашигладаг бөгөөд зааварт overflow exception шаардаагүй. |
+| Тэг хуваагдагч `divide(0, 5)`-ийн тест дутуу. | Хүлээн зөвшөөрсөн. `divideZeroDividend()` нэмсэн. |
 
-**Хязгаарлалт:** Хосын хамтрагчийн review/approve хийгдсэн гэж тэмдэглээгүй. Overflow-ийн behavior-ийг одоогийн requirement-ээс гадуур гэж үзэж, starter API-тай нийцүүлэн үлдээв.
+Эдгээр олдворын талаар PR-ийн inline thread дээр автор хариу бичсэн. Засварласан тестүүд PR #1-ийн эцсийн CI run #14 дээр 13 тестийн амжилтаар баталгаажсан.
+
+## PR #2
+
+[PR #2](https://github.com/WinniePooh1-bit/lab15/pull/2)-ийн review-ээр `percentOf` функцийн тестэд сөрөг утгын үр дүн дутуу байгааг тэмдэглэсэн. Автор хүлээн зөвшөөрч `percentOfNegativeValues()` нэмсэн. Энэ нэмэлт тест эцсийн PR #2 CI run #34 дээрх 16 амжилттай тестэд багтсан.
+
+**Хязгаарлалт:** Энэ нь AI туслахтай хийсэн ганцаарчилсан review-ийн бүртгэл; хамтрагчийн review эсвэл approve хийгдсэн гэж тэмдэглээгүй.
