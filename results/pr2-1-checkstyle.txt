@@ -1,0 +1,33 @@
+# Actual Maven console output from GitHub Actions run #18 (commit 1ac92c2).
+[INFO] Scanning for projects...
+2026-12-20T14:27:37.5789629Z [INFO] 
+2026-12-20T14:27:37.5817778Z [INFO] --------------------< mn.edu.must:lab15-review-ci >---------------------
+2026-12-20T14:27:37.5826436Z [INFO] Building lab15-review-ci 1.0-SNAPSHOT
+2026-12-20T14:27:37.5828388Z [INFO]   from pom.xml
+2026-12-20T14:27:37.5829157Z [INFO] --------------------------------[ jar ]---------------------------------
+2026-12-20T14:27:37.7349036Z [INFO] 
+2026-12-20T14:27:37.7350293Z [INFO] --- checkstyle:3.6.0:check (checkstyle-validate) @ lab15-review-ci ---
+2026-12-20T14:27:39.8067748Z [INFO] Starting audit...
+2026-12-20T14:27:39.8069024Z [ERROR] /home/runner/work/lab15/lab15/src/main/java/mn/edu/must/sqat/Calculator.java:55:5: Missing a Javadoc comment. [MissingJavadocMethod]
+2026-12-20T14:27:39.8070702Z [ERROR] /home/runner/work/lab15/lab15/src/main/java/mn/edu/must/sqat/Calculator.java:55:19: Name 'Percent_Of' must match pattern '^[a-z][a-zA-Z0-9]*$'. [MethodName]
+2026-12-20T14:27:39.8072110Z [ERROR] /home/runner/work/lab15/lab15/src/main/java/mn/edu/must/sqat/Calculator.java:56:9: 'if' construct must use '{}'s. [NeedBraces]
+2026-12-20T14:27:39.8073730Z [ERROR] /home/runner/work/lab15/lab15/src/main/java/mn/edu/must/sqat/Calculator.java:57:17: '*' is not followed by whitespace. [WhitespaceAround]
+2026-12-20T14:27:39.8075132Z [ERROR] /home/runner/work/lab15/lab15/src/main/java/mn/edu/must/sqat/Calculator.java:57:17: '*' is not preceded with whitespace. [WhitespaceAround]
+2026-12-20T14:27:39.8078772Z [ERROR] /home/runner/work/lab15/lab15/src/main/java/mn/edu/must/sqat/Calculator.java:57:23: '/' is not followed by whitespace. [WhitespaceAround]
+2026-12-20T14:27:39.8080102Z [ERROR] /home/runner/work/lab15/lab15/src/main/java/mn/edu/must/sqat/Calculator.java:57:23: '/' is not preceded with whitespace. [WhitespaceAround]
+2026-12-20T14:27:39.8080979Z Audit done.
+2026-12-20T14:27:39.8081365Z [INFO] ------------------------------------------------------------------------
+2026-12-20T14:27:39.8081847Z [INFO] BUILD FAILURE
+2026-12-20T14:27:39.8082258Z [INFO] ------------------------------------------------------------------------
+2026-12-20T14:27:39.8083085Z [INFO] Total time:  2.316 s
+2026-12-20T14:27:39.8084926Z [INFO] Finished at: 2026-12-20T14:27:39Z
+2026-12-20T14:27:39.8085409Z [INFO] ------------------------------------------------------------------------
+2026-12-20T14:27:39.8105965Z [ERROR] Failed to execute goal org.apache.maven.plugins:maven-checkstyle-plugin:3.6.0:check (checkstyle-validate) on project lab15-review-ci: Failed during checkstyle execution: There are 7 errors reported by Checkstyle 10.21.4 with checkstyle.xml ruleset. -> [Help 1]
+2026-12-20T14:27:39.8107496Z [ERROR] 
+2026-12-20T14:27:39.8107928Z [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+2026-12-20T14:27:39.8108602Z [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+2026-12-20T14:27:39.8109070Z [ERROR] 
+2026-12-20T14:27:39.8109600Z [ERROR] For more information about the errors and possible solutions, please read the following articles:
+2026-12-20T14:27:39.8110437Z [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
+2026-12-20T14:27:39.9294075Z ##[error]Process completed with exit code 1.
+2026-12-20T14:27:39.9378314Z
