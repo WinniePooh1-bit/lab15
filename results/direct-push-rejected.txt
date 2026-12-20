@@ -1,0 +1,7 @@
+Branch protection шалгалт — 2026-12-20
+
+Энэ файл нь direct-push rejection log биш. GitHub branch жагсаалтад `main.protected = false` гэж буцаж, repository rulesets жагсаалт хоосон байсан тул main дээр хамгаалалтын дүрэм идэвхгүй байв.
+
+Иймээс GH013 эсвэл protected branch hook declined гэсэн татгалзсан гаралт ажиглагдаагүй. Хуурамч rejection log үүсгээгүй, main-д шууд push хийх эрсдэлтэй оролдлого хийгээгүй.
+
+Дуусгах шаардлагатай тохиргоо: Settings → Rules → Rulesets хэсэгт `main`-д Active ruleset үүсгэж, Require a pull request before merging, Require status checks to pass (`build`), Require branches to be up to date, Block force pushes-ийг идэвхжүүлнэ. Solo ажил тул Required approvals = 0, bypass list хоосон байна. Дүрэм идэвхжсэний дараа direct-push туршилтыг локал Git-ээс хийж бодит гаралтыг энэ файлд солино.
