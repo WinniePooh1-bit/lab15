@@ -14,11 +14,7 @@ public class Calculator {
      */
     public int add(final int a, final int b) {
         return a + b;
-        public double Percent_Of(int a, int b) {
-        if (b == 0) return 0;
-        return a*100.0/b;
     }
-}
 
     /**
      * Subtracts the second integer from the first.
@@ -55,5 +51,9 @@ public class Calculator {
             throw new IllegalArgumentException("Divisor must not be zero.");
         }
         return (double) a / b;
+    }
+    public double Percent_Of(int a, int b) {
+        if (b == 0) return 0;
+        return a*100.0/b;
     }
 }
