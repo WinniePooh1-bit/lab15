@@ -1,0 +1,62 @@
+# Actual Maven console output from GitHub Actions PR #2 check run #30 (15 tests).
+[INFO] Scanning for projects...
+2026-12-20T14:30:21.2423351Z [INFO] 
+2026-12-20T14:30:21.2423869Z [INFO] --------------------< mn.edu.must:lab15-review-ci >---------------------
+2026-12-20T14:30:21.2424717Z [INFO] Building lab15-review-ci 1.0-SNAPSHOT
+2026-12-20T14:30:21.2425099Z [INFO]   from pom.xml
+2026-12-20T14:30:21.2425717Z [INFO] --------------------------------[ jar ]---------------------------------
+2026-12-20T14:30:21.3993819Z [INFO] 
+2026-12-20T14:30:21.3994698Z [INFO] --- checkstyle:3.6.0:check (checkstyle-validate) @ lab15-review-ci ---
+2026-12-20T14:30:23.3361036Z [INFO] Starting audit...
+2026-12-20T14:30:23.3383255Z Audit done.
+2026-12-20T14:30:23.3424385Z [INFO] You have 0 Checkstyle violations.
+2026-12-20T14:30:23.3436869Z [INFO] 
+2026-12-20T14:30:23.3458524Z [INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ lab15-review-ci ---
+2026-12-20T14:30:23.4218496Z [INFO] argLine set to -javaagent:/home/runner/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/home/runner/work/lab15/lab15/target/jacoco.exec
+2026-12-20T14:30:23.4220270Z [INFO] 
+2026-12-20T14:30:23.4221206Z [INFO] --- resources:3.4.0:resources (default-resources) @ lab15-review-ci ---
+2026-12-20T14:30:23.4716662Z [INFO] skip non existing resourceDirectory /home/runner/work/lab15/lab15/src/main/resources
+2026-12-20T14:30:23.4742647Z [INFO] 
+2026-12-20T14:30:23.4772947Z [INFO] --- compiler:3.13.0:compile (default-compile) @ lab15-review-ci ---
+2026-12-20T14:30:23.7097772Z [INFO] Recompiling the module because of changed source code.
+2026-12-20T14:30:23.7205882Z [INFO] Compiling 1 source file with javac [debug release 17] to target/classes
+2026-12-20T14:30:24.7345685Z [INFO] 
+2026-12-20T14:30:24.7346564Z [INFO] --- resources:3.4.0:testResources (default-testResources) @ lab15-review-ci ---
+2026-12-20T14:30:24.7397945Z [INFO] skip non existing resourceDirectory /home/runner/work/lab15/lab15/src/test/resources
+2026-12-20T14:30:24.7399026Z [INFO] 
+2026-12-20T14:30:24.7399859Z [INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ lab15-review-ci ---
+2026-12-20T14:30:24.7522998Z [INFO] Recompiling the module because of changed dependency.
+2026-12-20T14:30:24.7565793Z [INFO] Compiling 1 source file with javac [debug release 17] to target/test-classes
+2026-12-20T14:30:24.9653145Z [INFO] 
+2026-12-20T14:30:24.9653638Z [INFO] --- surefire:3.5.2:test (default-test) @ lab15-review-ci ---
+2026-12-20T14:30:25.1018805Z [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+2026-12-20T14:30:25.1500395Z [INFO] 
+2026-12-20T14:30:25.1503268Z [INFO] -------------------------------------------------------
+2026-12-20T14:30:25.1503911Z [INFO]  T E S T S
+2026-12-20T14:30:25.1504340Z [INFO] -------------------------------------------------------
+2026-12-20T14:30:26.4855514Z [INFO] Running mn.edu.must.sqat.CalculatorTest
+2026-12-20T14:30:26.5873719Z [INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.085 s -- in mn.edu.must.sqat.CalculatorTest
+2026-12-20T14:30:26.6165163Z [INFO] 
+2026-12-20T14:30:26.6165446Z [INFO] Results:
+2026-12-20T14:30:26.6165696Z [INFO] 
+2026-12-20T14:30:26.6166014Z [INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0
+2026-12-20T14:30:26.6166428Z [INFO] 
+2026-12-20T14:30:26.6191041Z [INFO] 
+2026-12-20T14:30:26.6194833Z [INFO] --- jar:3.5.0:jar (default-jar) @ lab15-review-ci ---
+2026-12-20T14:30:26.7813738Z [INFO] Building jar: /home/runner/work/lab15/lab15/target/lab15-review-ci-1.0-SNAPSHOT.jar
+2026-12-20T14:30:26.8145666Z [INFO] 
+2026-12-20T14:30:26.8173194Z [INFO] --- jacoco:0.8.12:report (report) @ lab15-review-ci ---
+2026-12-20T14:30:26.8183081Z [INFO] Loading execution data file /home/runner/work/lab15/lab15/target/jacoco.exec
+2026-12-20T14:30:26.8641806Z [INFO] Analyzed bundle 'lab15-review-ci' with 1 classes
+2026-12-20T14:30:26.9083008Z [INFO] 
+2026-12-20T14:30:26.9112764Z [INFO] --- jacoco:0.8.12:check (check-coverage) @ lab15-review-ci ---
+2026-12-20T14:30:26.9113531Z [INFO] Loading execution data file /home/runner/work/lab15/lab15/target/jacoco.exec
+2026-12-20T14:30:26.9172824Z [INFO] Analyzed bundle 'lab15-review-ci' with 1 classes
+2026-12-20T14:30:26.9202612Z [INFO] All coverage checks have been met.
+2026-12-20T14:30:26.9232553Z [INFO] ------------------------------------------------------------------------
+2026-12-20T14:30:26.9262498Z [INFO] BUILD SUCCESS
+2026-12-20T14:30:26.9283148Z [INFO] ------------------------------------------------------------------------
+2026-12-20T14:30:26.9312720Z [INFO] Total time:  5.793 s
+2026-12-20T14:30:26.9322781Z [INFO] Finished at: 2026-12-20T14:30:26Z
+2026-12-20T14:30:26.9323327Z [INFO] ------------------------------------------------------------------------
+2026-12-20T14:30:26.9952841Z
