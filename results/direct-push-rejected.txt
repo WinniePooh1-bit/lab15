@@ -1,7 +1,17 @@
-Branch protection шалгалт — 2026-12-20
+Direct write attempt to protected main — 2026-12-20
 
-Энэ файл нь direct-push rejection log биш. GitHub branch жагсаалтад `main.protected = false` гэж буцаж, repository rulesets жагсаалт хоосон байсан тул main дээр хамгаалалтын дүрэм идэвхгүй байв.
+Attempted to create `results/direct-push-probe.txt` directly on the default `main` branch after enabling the repository ruleset. GitHub rejected the write with HTTP 409. No file was created and the main branch SHA did not change.
 
-Иймээс GH013 эсвэл protected branch hook declined гэсэн татгалзсан гаралт ажиглагдаагүй. Хуурамч rejection log үүсгээгүй, main-д шууд push хийх эрсдэлтэй оролдлого хийгээгүй.
+Actual GitHub API rejection message:
 
-Дуусгах шаардлагатай тохиргоо: Settings → Rules → Rulesets хэсэгт `main`-д Active ruleset үүсгэж, Require a pull request before merging, Require status checks to pass (`build`), Require branches to be up to date, Block force pushes-ийг идэвхжүүлнэ. Solo ажил тул Required approvals = 0, bypass list хоосон байна. Дүрэм идэвхжсэний дараа direct-push туршилтыг локал Git-ээс хийж бодит гаралтыг энэ файлд солино.
+```text
+Repository rule violations found
+
+Changes must be made through a pull request.
+
+Required status check "build" is expected.
+```
+
+The ruleset named `lab15` is Active and targets the default branch. GitHub reports `main` as protected. The required `build` status check and pull-request-only rule are therefore being enforced.
+
+This was a direct write attempt through GitHub's repository Contents API, not a local terminal `git push`; the response above is the actual rejection returned by GitHub. The temporary probe was not committed.
