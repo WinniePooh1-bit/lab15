@@ -1,7 +1,7 @@
 package mn.edu.must.sqat;
 
 /**
- * Basic integer calculator used for the Lab 15 workflow exercise.
+ * Basic calculator used for the Lab 15 workflow exercise.
  */
 public class Calculator {
 
@@ -25,5 +25,31 @@ public class Calculator {
      */
     public int subtract(final int a, final int b) {
         return a - b;
+    }
+
+    /**
+     * Multiplies two integers.
+     *
+     * @param a first value
+     * @param b second value
+     * @return the product of the values
+     */
+    public int multiply(final int a, final int b) {
+        return a * b;
+    }
+
+    /**
+     * Divides the first value by the second value.
+     *
+     * @param a dividend
+     * @param b divisor
+     * @return the quotient, including fractional values
+     * @throws IllegalArgumentException when the divisor is zero
+     */
+    public double divide(final int a, final int b) {
+        if (b == 0) {
+            throw new IllegalArgumentException("Divisor must not be zero.");
+        }
+        return (double) a / b;
     }
 }
