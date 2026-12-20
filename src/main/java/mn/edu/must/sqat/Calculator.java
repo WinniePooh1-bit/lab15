@@ -52,4 +52,17 @@ public class Calculator {
         }
         return (double) a / b;
     }
+    /**
+     * Calculates what percentage the first value is of the second value.
+     *
+     * @param a value to convert to a percentage
+     * @param b reference value
+     * @return percentage value, or zero when the reference value is zero
+     */
+    public double percentOf(final int a, final int b) {
+        if (b == 0) {
+            return 0.0;
+        }
+        return a * 100.0 / b;
+    }
 }
