@@ -25,17 +25,19 @@ Apache Maven 3.9.15
 
 ## Хэсэг 1 — main branch-ийн хамгаалалт
 
-2026-12-20-ны GitHub шалгалтаар `main` branch-ийн `protected` төлөв `false`, repository rulesets жагсаалт хоосон байсан. Иймээс branch protection энэ репод одоогоор идэвхжээгүй бөгөөд шууд push-ийг хориглосон бодит гаралт байхгүй. `results/direct-push-rejected.txt` файлд энэ төлөвийг тэмдэглэсэн; түүнийг rejection log гэж үзэж болохгүй.
+GitHub repository ruleset `lab15`-ийг Active болгож, default branch `main`-д оноосон. 2026-12-20-ны шалгалтаар GitHub `main.protected = true` гэж буцаасан. Ruleset нь PR шаардлага (approvals = 0), `build` required status check, strict up-to-date check, force push хориглох `non_fast_forward` дүрэмтэй бөгөөд bypass list хоосон.
 
-Энэ хэсгийг дуусгахын тулд GitHub-ийн Settings → Rules → Rulesets хэсэгт `main`-д Active ruleset үүсгээд дараах тохиргоог хийх шаардлагатай:
+Шууд бичих оролдлогоор `results/direct-push-probe.txt` файлыг main дээр үүсгэхийг туршихад GitHub HTTP 409 буцааж татгалзсан:
 
-- Require a pull request before merging; ганцаарчилсан ажил тул Required approvals = 0.
-- Require status checks to pass → `build`.
-- Require branches to be up to date.
-- Block force pushes.
-- Bypass list хоосон.
+```text
+Repository rule violations found
 
-Дүрэм идэвхжсэний дараа direct push-ийг локал Git-ээс туршиж, татгалзсан бодит гаралтыг `results/direct-push-rejected.txt` файлд оруулах шаардлагатай.
+Changes must be made through a pull request.
+
+Required status check "build" is expected.
+```
+
+Main branch-ийн SHA өөрчлөгдөөгүй, түр probe файл commit хийгдээгүй. Бодит хариуг `results/direct-push-rejected.txt` файлд хадгалсан. Энэ оролдлого GitHub Contents API-аар хийгдсэн шууд бичилт байсан; локал terminal-аас `git push` ажиллуулсан гэж мэдэгдээгүй.
 
 ## Хэсэг 2–3 — PR #1: multiply, divide ба review
 
